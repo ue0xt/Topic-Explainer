@@ -1,0 +1,10 @@
+.cache/
+.venv/
+__pycache__/
+*.pyc
+build/
+study/
+media/
+
+.ruff_cache/
+manim-explainer.zip

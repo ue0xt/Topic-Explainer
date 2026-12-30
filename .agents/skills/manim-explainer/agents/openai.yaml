@@ -1,0 +1,6 @@
+interface:
+  display_name: "Manim Explainer"
+  short_description: "Animate clear lessons on a black background"
+  default_prompt: "Use $manim-explainer to turn my topic into a simple visual lesson with minimal text, in landscape and vertical formats."
+policy:
+  allow_implicit_invocation: true

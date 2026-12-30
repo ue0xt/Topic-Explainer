@@ -1,0 +1,54 @@
+MANIM EXPLAINER  |  Personal and portable use
+
+Extract the entire ZIP first. Keep this folder for other devices. Each device
+or separate environment needs its own installation. No sign-in or syncing
+is performed by this installer.
+
+1. Use in Codex
+
+Open a terminal in the extracted folder containing install.py.
+On Windows, run
+    py install.py
+On macOS or Linux, run
+    python3 install.py
+
+This copies the skill to your user folder ~/.agents/skills/manim-explainer.
+It leaves existing versions alone. To upgrade, move your old skill folder
+somewhere safe first. To uninstall, remove only the installed copy.
+You can also copy the manim-explainer folder manually to .agents/skills
+in a project. Reopen Codex if the skill list has not refreshed.
+
+Try this request
+    $manim-explainer Explain why the Moon has phases in 60 seconds for a beginner.
+
+2. Use elsewhere
+
+For tools supporting Agent Skills, import the separate manim-explainer.zip
+if accepted or copy the manim-explainer folder into the tool's skills directory.
+You can also run install.py with --skills-dir followed by that directory.
+For a chat app on a phone or computer, paste the contents of ANY-CHAT.txt
+and add your topic. A text-only app can draft a lesson and code. Producing
+an MP4 needs a computer or service able to run Manim and FFmpeg.
+
+3. Render locally, even without Codex
+
+Install Python 3.12, FFmpeg with ffprobe, and the Manim system prerequisites.
+See manim-explainer/references/production.md and the platform guide at
+https://docs.manim.community/en/stable/installation.html
+Use a fresh folder for the environment. From this extracted folder run
+
+Windows PowerShell
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r manim-explainer/requirements.txt
+    .\.venv\Scripts\python.exe manim-explainer/scripts/render.py manim-explainer/examples/water.py Water --out demo
+
+macOS or Linux
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r manim-explainer/requirements.txt
+    .venv/bin/python manim-explainer/scripts/render.py manim-explainer/examples/water.py Water --out demo
+
+Expect two silent clips in demo. For full HD add --quality final and choose a
+fresh --out folder. For a narrated example see manim-explainer/README.md.
+Once dependencies are installed, the samples can render offline. New AI
+lessons and voice generation depend on the capabilities of your chosen tool.
+Only run Python files you trust.

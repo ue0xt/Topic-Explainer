@@ -1,0 +1,77 @@
+[
+  {
+    "start": 0.25,
+    "end": 2.5,
+    "text": "Imagine walking three meters east,"
+  },
+  {
+    "start": 2.75,
+    "end": 4.8,
+    "text": "then four meters north."
+  },
+  {
+    "start": 5.1,
+    "end": 7.8,
+    "text": "How far are you from where you started?"
+  },
+  {
+    "start": 8.9,
+    "end": 11.5,
+    "text": "Trace the path with your finger."
+  },
+  {
+    "start": 11.8,
+    "end": 14.5,
+    "text": "Three plus four gives you seven meters."
+  },
+  {
+    "start": 14.75,
+    "end": 16.8,
+    "text": "That's the distance you walk."
+  },
+  {
+    "start": 17.4,
+    "end": 18.75,
+    "text": "Now draw an arrow"
+  },
+  {
+    "start": 18.75,
+    "end": 20.7,
+    "text": "straight from start to finish."
+  },
+  {
+    "start": 21.15,
+    "end": 23.8,
+    "text": "It forms the long side of a right triangle."
+  },
+  {
+    "start": 24.2,
+    "end": 26.48,
+    "text": "Three squared plus four squared"
+  },
+  {
+    "start": 26.48,
+    "end": 27.65,
+    "text": "is twenty-five."
+  },
+  {
+    "start": 27.8,
+    "end": 30.45,
+    "text": "So the arrow is five meters long."
+  },
+  {
+    "start": 31,
+    "end": 33.1,
+    "text": "That arrow is your displacement."
+  },
+  {
+    "start": 33.55,
+    "end": 35.92,
+    "text": "It shows how far your position changed,"
+  },
+  {
+    "start": 36.05,
+    "end": 37.3,
+    "text": "and in which direction."
+  }
+]
