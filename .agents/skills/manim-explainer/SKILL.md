@@ -13,7 +13,7 @@ Accept a sentence. Students and teachers should only need to describe what they 
 
 - With only a topic, choose one useful beginner question, state your scope briefly, and proceed. For a broad topic, cover the first complete idea or build coherent chapters if the requested time permits.
 - Match the learner's knowledge. Start with an object or measurement for beginners. For advanced learners, spend the saved time on reasoning, assumptions, or an edge case. For a teacher, include a natural pause to predict the answer. Keep teaching notes off the canvas.
-- Default to simple spoken English, an original explanatory voice, and both **16:9 and 9:16**. Make either alone if requested. For a silent lesson, replace indispensable speech with a short prompt, a visible comparison, or a local label.
+- Default to simple spoken English, a single natural narrator through the connected Voice Studio MCP, and both **16:9 and 9:16**. Make either alone if requested. For a silent lesson, replace indispensable speech with a short prompt, a visible comparison, or a local label.
 - Honor explicit duration and distinguish a limit from a target. Otherwise choose duration from the explanation. For a short limit, reduce scope before increasing speed. For a longer lesson, add another example, a misconception, or a derivation. Never stretch a title to fill time.
 
 ## 2. Design the explanation before animating
@@ -41,11 +41,18 @@ Treat these as reasoning steps, not title slides. Skip redundant steps. Keep cau
 - Recompose for each format. In wide scenes place a derivation beside its diagram. In tall scenes place it below or above. Keep genuine geometry and shared cue times. Never crop a landscape movie into a portrait one. Leave room for the player and captions.
 - Borrow teaching techniques from references. Create original diagrams, scripts, and audio. Do not reuse a creator's character, exact sequence, branding, voice, music, or recorded footage.
 
-## 4. Build and deliver
+## 4. Make each movement explain something
+
+- Start with a visible puzzle in the first few seconds. For example, show a moving point and ask which part of its path matters. Skip the logo and preamble. Give viewers a moment to predict before you reveal the answer.
+- Plan around the accepted narration. Mark the words that name an object, change a value or resolve a question. Draw attention just before the phrase and settle the relevant change on the key word. Hold the finished state for inspection. Let one action finish before another unrelated action starts.
+- For a diagram reveal, use `self.reveal(..., end=seconds)` with a measured absolute speech cue. For translation, preserve the object's shape and track its anchor. Use a shared clock with linear time for physical simulations. Never apply decorative easing to data or physical time. Keep the camera fixed when comparing quantities.
+- Render motion at native 60 fps with the smooth or final profile. Check a moving section at playback speed and step through its start, middle and end. Look for teleports, one-frame flashes, lags between a dot and its line, abrupt stops and changes to the scale. Fix the trajectory or timing before adding detail. Keep the final insight readable after the voice finishes.
+
+## 5. Build and deliver
 
 Read [production instructions](references/production.md). Resolve paths relative to this SKILL.md. Work in a new project folder and keep the installed skill unchanged.
 
-1. Draft the script and cues. Use natural speech at a comfortable pace, with short spaces for observation. Honor supplied recordings. If voice generation is available, use the environment's speech workflow and listen to the actual take. Retiming the animation to the words takes priority over estimated timings. Default to no music. If speech is unavailable, make a complete silent visual explanation and supply the timed narration script. Disclose the missing audio.
+1. For new narration follow [Voice Studio MCP](references/voice-studio.md). Use the connected Voice Studio tools, one stable speaker and one approved audio master throughout the lesson and across layouts. Verify the voice by ear. For multiple takes check matching profiles and obtain section offsets with [narration.py](scripts/narration.py). Honor supplied recordings or silence. If Voice Studio is unavailable, disclose it and deliver the timed script with a silent draft. Default to no music.
 2. Write a custom Manim Community scene using [lessonkit.py](scripts/lessonkit.py) and the subject examples below. The examples demonstrate techniques. Choose the right representation for the new topic. Do not just relabel a template.
 3. Render with [render.py](scripts/render.py). Start with drafts. Run [review.py](scripts/review.py) and **look at** the images for both layouts. Check simultaneous labels with `self.safe(*labels, gap=0.16)`. For a captioned movie, also run the review with `--captions` and inspect any flagged times. Keep important measurements above the subtitle area. Watch motion around every critical transition, with and without sound. Correct defects at the source and rerender. A successful encode alone does not establish quality.
 4. Export requested MP4s, editable source, and any narration script and caption sidecars. Include assets and reproduction instructions. Check duration, orientation, audio, and final frame. Link the finished files first. State material assumptions, limitations, or unverified details briefly. If rendering genuinely fails, deliver the runnable project and the exact blocker. Never pass a script off as a rendered video.

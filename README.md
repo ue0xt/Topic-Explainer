@@ -34,6 +34,12 @@ The skill adapts to the learner and requested length. By default it composes sep
 
 **Rendering requirements** — The npx command installs the skill. Rendering MP4s requires Python, [Manim Community](https://github.com/ManimCommunity/manim), FFmpeg and ffprobe. New narration needs a voice tool or a supplied recording. Follow the [setup and rendering guide](.agents/skills/manim-explainer/references/production.md) for local use.
 
+## Narration and motion
+
+Connect your preferred Voice Studio MCP server to your agent and enable its speech tools. The skill discovers the available tools, selects one narrator and reuses the same voice settings for each section. See [Voice Studio setup and review](.agents/skills/manim-explainer/references/voice-studio.md). The skill installer does not install a speech service. Without one, the agent can use your recording or create a silent draft with a timed script. The bundled walk uses a previously recorded example.
+
+Use `--quality smooth` for 720p at 60 fps or `--quality final` for 1080p at 60 fps. Both render motion directly in Manim. The agent times reveals to the narration and leaves room for learners to predict the answer.
+
 ## Examples and other ways to use it
 
 - [Three editable lessons](.agents/skills/manim-explainer/examples) cover physics, mathematics and chemistry. The walk includes a timed script and narration.

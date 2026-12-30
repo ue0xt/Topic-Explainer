@@ -83,6 +83,11 @@ def graph_paper(center=ORIGIN, unit=1, x_steps=4, y_steps=4):
     return lines.set_z_index(-10)
 
 
+def gentle(t):
+    """Quintic easing with zero speed and acceleration at each end."""
+    return t**3 * (10 + t * (6 * t - 15))
+
+
 class Lesson(Scene):
     """One timing track works across layouts. Measure holds against absolute cues."""
 
@@ -91,6 +96,13 @@ class Lesson(Scene):
         self.w, self.h = config.frame_width, config.frame_height
         self.camera.background_color = BLACKBOARD
         self.fps = float(config.frame_rate)
+
+    def reveal(self, *animations, end, **kwargs):
+        """Land a diagram change on a spoken cue, with smooth starts and stops."""
+        frames = round((end - self.time) * self.fps)
+        if frames < 2:
+            raise ValueError(f"Allow more time for the reveal ending at {end}s")
+        self.play(*animations, run_time=frames / self.fps, rate_func=gentle, **kwargs)
 
     def until(self, second):
         frames = round((second - self.time) * self.fps)

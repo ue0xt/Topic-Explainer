@@ -57,7 +57,7 @@ The wrapper uses Manim's [tempconfig](https://docs.manim.community/en/stable/ref
 
 ## Sound, captions, and duration
 
-Use an original narrator or a provided recording. For speech in a Sound-enabled workspace, follow the available speech skill, including voice selection and review. A timed script uses a JSON list like this.
+Use an original narrator or a provided recording. For generated speech, follow the [Voice Studio MCP workflow](voice-studio.md) before rendering. A timed script uses a JSON list like this.
 
 ```json
 [
@@ -70,6 +70,10 @@ Use seconds from the start of the movie. Split long speech into separate caption
 
 Set absolute cue boundaries with `self.until(seconds)`. It adds only the remaining time and reports overshoots larger than a frame. The renderer's `--duration` verifies a requested runtime. Change the script and scene to meet the target. The wrapper rejects oversized narration, pads a short track with silence, and adds a switchable English subtitle track plus an SRT when given cues. Avoid duplicate audio by using `--audio` for the entire soundtrack. Do not rely on scene-embedded audio with this wrapper.
 
+## Match motion to the voice
+
+Use the actual audio to choose absolute cue times. In the walk, the direct arrow grows from the starting point and settles near the word “finish.” Use `self.until(17.8)` followed by `self.reveal(GrowArrow(direct), end=20.14)` for a smooth diagram change. The helper uses a quintic curve with zero endpoint speed and acceleration. For continuous travel, use a single trajectory with linear time so the object does not stop between segments. Give each new label a stable visual anchor. Keep important results still for a beat.
+
 ## Render, inspect, revise
 
 ```bash
@@ -79,7 +83,7 @@ python "$SKILL/scripts/review.py" draft/Direction-tall.mp4 --count 8
 python "$SKILL/scripts/render.py" lesson.py Direction --quality final --out finished --duration 4
 ```
 
-Use `--format wide`, `--format tall`, or the default `--format both`. Drafts use 480 pixels on the short side and 15 fps. HD uses 720 and 30 fps. Final uses 1080 and 30 fps. Use `--quality hd` for lighter exports. For a narrated scene, add `--audio narration.wav --cues cues.json`. Use a fresh output directory per version. Use `--replace` only for an intended replacement. Regenerate accompanying files together.
+Use `--format wide`, `--format tall`, or the default `--format both`. Drafts use 480 pixels on the short side and 15 fps. HD uses 720 and 30 fps. Smooth uses 720 and 60 fps. Final uses 1080 and 60 fps. Use `--quality smooth` to check motion before a full-resolution render. Use `--quality hd` for lighter exports. For a narrated scene, add `--audio narration.wav --cues cues.json`. Use a fresh output directory per version. Use `--replace` only for an intended replacement. Regenerate accompanying files together.
 
 The review script produces a timestamped PNG for inspection. When the video has an embedded subtitle track, also run a second pass with captions enabled. For example, to check all 15 cues in the sample walk, run the following commands from its output folder.
 

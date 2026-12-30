@@ -101,7 +101,7 @@ class Walk(Lesson):
             run_time=0.55,
         )
         direct = Arrow(a, c, buff=0.18, color=MINT, stroke_width=7, tip_length=0.32)
-        self.play(GrowArrow(direct), run_time=2.34)
+        self.reveal(GrowArrow(direct), end=20.14)
         self.until(21.2)
         corner = VGroup(
             Line(b + LEFT * 0.33, b + (LEFT + UP) * 0.33),
@@ -130,7 +130,7 @@ class Walk(Lesson):
         self.until(27.88)
         self.play(FadeIn(root[:2]), run_time=0.55)
         self.until(29.02)
-        self.play(FadeIn(root[2]), FadeIn(five), run_time=0.58)
+        self.reveal(FadeIn(root[2]), FadeIn(five), end=29.60)
         self.until(30.65)
         self.play(FadeOut(sq), FadeOut(root), FadeOut(corner), run_time=0.48)
         displacement = label("Displacement", 42, MINT).move_to(note + DOWN * 0.52)

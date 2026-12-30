@@ -6,10 +6,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from fractions import Fraction
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
-PROFILES = {"draft": (480, 15), "hd": (720, 30), "final": (1080, 30)}
+PROFILES = {
+    "draft": (480, 15),
+    "hd": (720, 30),
+    "smooth": (720, 60),
+    "final": (1080, 60),
+}
 
 
 def clock(seconds):
@@ -60,7 +66,7 @@ def probe(path):
             "-v",
             "error",
             "-show_entries",
-            "format=duration:stream=codec_type,codec_name,width,height,duration",
+            "format=duration:stream=codec_type,codec_name,width,height,duration,r_frame_rate",
             "-of",
             "json",
             str(path),
@@ -161,6 +167,8 @@ def render(args, layout):
         v = streams["video"]
         if (v["width"], v["height"], v["codec_name"]) != (width, height, "h264"):
             raise RuntimeError(f"Unexpected picture format: {v}")
+        if Fraction(v["r_frame_rate"]) != fps:
+            raise RuntimeError(f"Expected {fps} fps, got {v['r_frame_rate']}")
         if args.audio and (
             "audio" not in streams
             or abs(float(streams["audio"]["duration"]) - seconds) > 0.10

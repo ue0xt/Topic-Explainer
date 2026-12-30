@@ -113,3 +113,61 @@ class ReadabilityChecks(unittest.TestCase):
             busy.paste("#ffda61", shown.getbbox())
             _, warning = preview_caption(busy, 1, tmp)
             self.assertTrue(warning)
+
+
+class NarrationAndMotion(unittest.TestCase):
+    def test_voice_lock(self):
+        from narration import validate
+
+        voice = {
+            "server": "studio",
+            "voice": "test",
+            "model": "v1",
+            "language": "en",
+            "speed": 1,
+        }
+        first = {"file": "a.wav", "profile": voice}
+        for field in voice:
+            second = {"file": "b.wav", "profile": {**voice, field: "changed"}}
+            with self.assertRaisesRegex(ValueError, "clip 2"):
+                validate({"clips": [first, second]})
+
+    def test_join_and_pause(self):
+        from tempfile import TemporaryDirectory
+
+        from narration import assemble
+
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            with wave.open(str(root / "part.wav"), "wb") as f:
+                f.setparams((1, 2, 48000, 0, "NONE", "NONE"))
+                f.writeframes(b"\x10\x00" * 4800)
+            clip = {
+                "file": "part.wav",
+                "profile": {
+                    "server": "studio",
+                    "voice": "test",
+                    "model": "v1",
+                    "language": "en",
+                },
+            }
+            manifest = root / "takes.json"
+            manifest.write_text(json.dumps({"clips": [dict(clip, pause_ms=150), clip]}))
+            spans = assemble(manifest, root / "master.wav")
+            self.assertEqual(spans[1]["start"], 0.25)
+            self.assertEqual(spans[1]["end"], 0.35)
+            with wave.open(str(root / "master.wav")) as f:
+                self.assertEqual(f.getnframes(), 16800)
+                f.setpos(4800)
+                self.assertEqual(f.readframes(7200), bytes(14400))
+
+    def test_smooth_reveal(self):
+        from lessonkit import gentle
+        from render import PROFILES
+
+        self.assertEqual(PROFILES["final"], (1080, 60))
+        p = [gentle(i / 60) for i in range(61)]
+        self.assertEqual((p[0], p[30], p[-1]), (0, 0.5, 1))
+        self.assertEqual(p, sorted(p))
+        self.assertLess(p[1], 0.0001)
+        self.assertLess(1 - p[-2], 0.0001)

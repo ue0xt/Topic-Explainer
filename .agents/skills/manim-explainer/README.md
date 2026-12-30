@@ -22,6 +22,12 @@ The skill runs in a coding environment with Python, Manim Community, FFmpeg, and
 
 A topic alone works. Add a grade, duration, voice preference, or screen shape when it matters. The default is both landscape and vertical. The learner's level and the topic determine how much detail fits.
 
+## Narration and motion
+
+Connect your preferred Voice Studio MCP server to your agent and enable its speech tools. The skill discovers the available tools, selects one narrator and reuses the same voice settings for each section. See [Voice Studio setup and review](references/voice-studio.md). The skill installer does not install a speech service. Without one, the agent can use your recording or create a silent draft with a timed script. The bundled walk uses a previously recorded example.
+
+Use `--quality smooth` for 720p at 60 fps or `--quality final` for 1080p at 60 fps. Both render motion directly in Manim. The agent times reveals to the narration and leaves room for learners to predict the answer.
+
 ## Explore the examples
 
 | Lesson | Length | Teaching technique |
